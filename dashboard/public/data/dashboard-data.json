@@ -1,0 +1,906 @@
+{
+  "targetDistribution": {
+    "noDefault": {
+      "count": 282686,
+      "percentage": "91.93"
+    },
+    "default": {
+      "count": 24825,
+      "percentage": "8.07"
+    },
+    "total": 307511
+  },
+  "defaultRatesByCategory": {
+    "CODE_GENDER": [
+      {
+        "category": "M",
+        "total": 105059,
+        "defaults": 10655,
+        "defaultRate": "10.14"
+      },
+      {
+        "category": "F",
+        "total": 202448,
+        "defaults": 14170,
+        "defaultRate": "7.00"
+      },
+      {
+        "category": "XNA",
+        "total": 4,
+        "defaults": 0,
+        "defaultRate": "0.00"
+      }
+    ],
+    "NAME_CONTRACT_TYPE": [
+      {
+        "category": "Cash loans",
+        "total": 278232,
+        "defaults": 23221,
+        "defaultRate": "8.35"
+      },
+      {
+        "category": "Revolving loans",
+        "total": 29279,
+        "defaults": 1604,
+        "defaultRate": "5.48"
+      }
+    ],
+    "NAME_INCOME_TYPE": [
+      {
+        "category": "Maternity leave",
+        "total": 5,
+        "defaults": 2,
+        "defaultRate": "40.00"
+      },
+      {
+        "category": "Unemployed",
+        "total": 22,
+        "defaults": 8,
+        "defaultRate": "36.36"
+      },
+      {
+        "category": "Working",
+        "total": 158774,
+        "defaults": 15224,
+        "defaultRate": "9.59"
+      },
+      {
+        "category": "Commercial associate",
+        "total": 71617,
+        "defaults": 5360,
+        "defaultRate": "7.48"
+      },
+      {
+        "category": "State servant",
+        "total": 21703,
+        "defaults": 1249,
+        "defaultRate": "5.75"
+      },
+      {
+        "category": "Pensioner",
+        "total": 55362,
+        "defaults": 2982,
+        "defaultRate": "5.39"
+      },
+      {
+        "category": "Businessman",
+        "total": 10,
+        "defaults": 0,
+        "defaultRate": "0.00"
+      },
+      {
+        "category": "Student",
+        "total": 18,
+        "defaults": 0,
+        "defaultRate": "0.00"
+      }
+    ],
+    "NAME_EDUCATION_TYPE": [
+      {
+        "category": "Lower secondary",
+        "total": 3816,
+        "defaults": 417,
+        "defaultRate": "10.93"
+      },
+      {
+        "category": "Secondary / secondary special",
+        "total": 218391,
+        "defaults": 19524,
+        "defaultRate": "8.94"
+      },
+      {
+        "category": "Incomplete higher",
+        "total": 10277,
+        "defaults": 872,
+        "defaultRate": "8.48"
+      },
+      {
+        "category": "Higher education",
+        "total": 74863,
+        "defaults": 4009,
+        "defaultRate": "5.36"
+      },
+      {
+        "category": "Academic degree",
+        "total": 164,
+        "defaults": 3,
+        "defaultRate": "1.83"
+      }
+    ],
+    "NAME_FAMILY_STATUS": [
+      {
+        "category": "Civil marriage",
+        "total": 29775,
+        "defaults": 2961,
+        "defaultRate": "9.94"
+      },
+      {
+        "category": "Single / not married",
+        "total": 45444,
+        "defaults": 4457,
+        "defaultRate": "9.81"
+      },
+      {
+        "category": "Separated",
+        "total": 19770,
+        "defaults": 1620,
+        "defaultRate": "8.19"
+      },
+      {
+        "category": "Married",
+        "total": 196432,
+        "defaults": 14850,
+        "defaultRate": "7.56"
+      },
+      {
+        "category": "Widow",
+        "total": 16088,
+        "defaults": 937,
+        "defaultRate": "5.82"
+      },
+      {
+        "category": "Unknown",
+        "total": 2,
+        "defaults": 0,
+        "defaultRate": "0.00"
+      }
+    ],
+    "NAME_HOUSING_TYPE": [
+      {
+        "category": "Rented apartment",
+        "total": 4881,
+        "defaults": 601,
+        "defaultRate": "12.31"
+      },
+      {
+        "category": "With parents",
+        "total": 14840,
+        "defaults": 1736,
+        "defaultRate": "11.70"
+      },
+      {
+        "category": "Municipal apartment",
+        "total": 11183,
+        "defaults": 955,
+        "defaultRate": "8.54"
+      },
+      {
+        "category": "Co-op apartment",
+        "total": 1122,
+        "defaults": 89,
+        "defaultRate": "7.93"
+      },
+      {
+        "category": "House / apartment",
+        "total": 272868,
+        "defaults": 21272,
+        "defaultRate": "7.80"
+      },
+      {
+        "category": "Office apartment",
+        "total": 2617,
+        "defaults": 172,
+        "defaultRate": "6.57"
+      }
+    ]
+  },
+  "ageAnalysis": [
+    {
+      "ageGroup": "<25",
+      "total": 12233,
+      "defaults": 1504,
+      "defaultRate": "12.29"
+    },
+    {
+      "ageGroup": "25-30",
+      "total": 32953,
+      "defaults": 3667,
+      "defaultRate": "11.13"
+    },
+    {
+      "ageGroup": "30-35",
+      "total": 39476,
+      "defaults": 4054,
+      "defaultRate": "10.27"
+    },
+    {
+      "ageGroup": "35-40",
+      "total": 42873,
+      "defaults": 3843,
+      "defaultRate": "8.96"
+    },
+    {
+      "ageGroup": "40-45",
+      "total": 41388,
+      "defaults": 3242,
+      "defaultRate": "7.83"
+    },
+    {
+      "ageGroup": "45-50",
+      "total": 35193,
+      "defaults": 2611,
+      "defaultRate": "7.42"
+    },
+    {
+      "ageGroup": "50-55",
+      "total": 34997,
+      "defaults": 2335,
+      "defaultRate": "6.67"
+    },
+    {
+      "ageGroup": "55-60",
+      "total": 33112,
+      "defaults": 1833,
+      "defaultRate": "5.54"
+    },
+    {
+      "ageGroup": "60+",
+      "total": 35286,
+      "defaults": 1736,
+      "defaultRate": "4.92"
+    }
+  ],
+  "creditAnalysis": [
+    {
+      "creditGroup": "<200K",
+      "total": 36144,
+      "defaults": 2490,
+      "defaultRate": "6.89"
+    },
+    {
+      "creditGroup": "200-400K",
+      "total": 81151,
+      "defaults": 6944,
+      "defaultRate": "8.56"
+    },
+    {
+      "creditGroup": "400-600K",
+      "total": 66270,
+      "defaults": 6694,
+      "defaultRate": "10.10"
+    },
+    {
+      "creditGroup": "600-800K",
+      "total": 43242,
+      "defaults": 3563,
+      "defaultRate": "8.24"
+    },
+    {
+      "creditGroup": "800K-1M",
+      "total": 30719,
+      "defaults": 2202,
+      "defaultRate": "7.17"
+    },
+    {
+      "creditGroup": ">1M",
+      "total": 49985,
+      "defaults": 2932,
+      "defaultRate": "5.87"
+    }
+  ],
+  "childrenAnalysis": [
+    {
+      "children": 0,
+      "total": 215371,
+      "defaults": 16609,
+      "defaultRate": "7.71"
+    },
+    {
+      "children": 1,
+      "total": 61119,
+      "defaults": 5454,
+      "defaultRate": "8.92"
+    },
+    {
+      "children": 2,
+      "total": 26749,
+      "defaults": 2333,
+      "defaultRate": "8.72"
+    },
+    {
+      "children": 3,
+      "total": 3717,
+      "defaults": 358,
+      "defaultRate": "9.63"
+    },
+    {
+      "children": 4,
+      "total": 429,
+      "defaults": 55,
+      "defaultRate": "12.82"
+    },
+    {
+      "children": 5,
+      "total": 84,
+      "defaults": 7,
+      "defaultRate": "8.33"
+    },
+    {
+      "children": 6,
+      "total": 21,
+      "defaults": 6,
+      "defaultRate": "28.57"
+    },
+    {
+      "children": 7,
+      "total": 7,
+      "defaults": 0,
+      "defaultRate": "0.00"
+    },
+    {
+      "children": 8,
+      "total": 2,
+      "defaults": 0,
+      "defaultRate": "0.00"
+    },
+    {
+      "children": 9,
+      "total": 2,
+      "defaults": 2,
+      "defaultRate": "100.00"
+    }
+  ],
+  "incomeAnalysis": [
+    {
+      "incomeGroup": "<100K",
+      "total": 63698,
+      "defaults": 5225,
+      "defaultRate": "8.20"
+    },
+    {
+      "incomeGroup": "100-150K",
+      "total": 91591,
+      "defaults": 7894,
+      "defaultRate": "8.62"
+    },
+    {
+      "incomeGroup": "150-200K",
+      "total": 64307,
+      "defaults": 5432,
+      "defaultRate": "8.45"
+    },
+    {
+      "incomeGroup": "200-250K",
+      "total": 48137,
+      "defaults": 3728,
+      "defaultRate": "7.74"
+    },
+    {
+      "incomeGroup": "250-300K",
+      "total": 17039,
+      "defaults": 1193,
+      "defaultRate": "7.00"
+    },
+    {
+      "incomeGroup": "300-500K",
+      "total": 20037,
+      "defaults": 1207,
+      "defaultRate": "6.02"
+    },
+    {
+      "incomeGroup": ">500K",
+      "total": 2702,
+      "defaults": 146,
+      "defaultRate": "5.40"
+    }
+  ],
+  "externalSourceAnalysis": [
+    {
+      "source": "EXT_SOURCE_1",
+      "data": [
+        {
+          "scoreRange": "0-0.2",
+          "total": 11661,
+          "defaults": 2126,
+          "defaultRate": "18.23"
+        },
+        {
+          "scoreRange": "0.2-0.4",
+          "total": 34542,
+          "defaults": 3562,
+          "defaultRate": "10.31"
+        },
+        {
+          "scoreRange": "0.4-0.6",
+          "total": 39702,
+          "defaults": 2550,
+          "defaultRate": "6.42"
+        },
+        {
+          "scoreRange": "0.6-0.8",
+          "total": 36986,
+          "defaults": 1540,
+          "defaultRate": "4.16"
+        },
+        {
+          "scoreRange": "0.8-1.0",
+          "total": 11242,
+          "defaults": 276,
+          "defaultRate": "2.46"
+        }
+      ]
+    },
+    {
+      "source": "EXT_SOURCE_2",
+      "data": [
+        {
+          "scoreRange": "0-0.2",
+          "total": 27865,
+          "defaults": 5251,
+          "defaultRate": "18.84"
+        },
+        {
+          "scoreRange": "0.2-0.4",
+          "total": 51078,
+          "defaults": 5933,
+          "defaultRate": "11.62"
+        },
+        {
+          "scoreRange": "0.4-0.6",
+          "total": 98869,
+          "defaults": 7706,
+          "defaultRate": "7.79"
+        },
+        {
+          "scoreRange": "0.6-0.8",
+          "total": 128470,
+          "defaults": 5873,
+          "defaultRate": "4.57"
+        },
+        {
+          "scoreRange": "0.8-1.0",
+          "total": 569,
+          "defaults": 10,
+          "defaultRate": "1.76"
+        }
+      ]
+    },
+    {
+      "source": "EXT_SOURCE_3",
+      "data": [
+        {
+          "scoreRange": "0-0.2",
+          "total": 19514,
+          "defaults": 4087,
+          "defaultRate": "20.94"
+        },
+        {
+          "scoreRange": "0.2-0.4",
+          "total": 52072,
+          "defaults": 6133,
+          "defaultRate": "11.78"
+        },
+        {
+          "scoreRange": "0.4-0.6",
+          "total": 80777,
+          "defaults": 5266,
+          "defaultRate": "6.52"
+        },
+        {
+          "scoreRange": "0.6-0.8",
+          "total": 84924,
+          "defaults": 3396,
+          "defaultRate": "4.00"
+        },
+        {
+          "scoreRange": "0.8-1.0",
+          "total": 9259,
+          "defaults": 266,
+          "defaultRate": "2.87"
+        }
+      ]
+    }
+  ],
+  "employmentAnalysis": [
+    {
+      "empGroup": "<1",
+      "total": 27980,
+      "defaults": 3069,
+      "defaultRate": "10.97"
+    },
+    {
+      "empGroup": "1-3",
+      "total": 61472,
+      "defaults": 6807,
+      "defaultRate": "11.07"
+    },
+    {
+      "empGroup": "3-5",
+      "total": 46902,
+      "defaults": 4536,
+      "defaultRate": "9.67"
+    },
+    {
+      "empGroup": "5-10",
+      "total": 64871,
+      "defaults": 4782,
+      "defaultRate": "7.37"
+    },
+    {
+      "empGroup": "10-20",
+      "total": 38381,
+      "defaults": 2116,
+      "defaultRate": "5.51"
+    },
+    {
+      "empGroup": "20+",
+      "total": 12529,
+      "defaults": 524,
+      "defaultRate": "4.18"
+    }
+  ],
+  "incomeCreditAnalysis": [
+    {
+      "ratioGroup": "<0.2",
+      "total": 83926,
+      "defaults": 6191,
+      "defaultRate": "7.38"
+    },
+    {
+      "ratioGroup": "0.2-0.3",
+      "total": 66964,
+      "defaults": 5891,
+      "defaultRate": "8.80"
+    },
+    {
+      "ratioGroup": "0.3-0.4",
+      "total": 51422,
+      "defaults": 4488,
+      "defaultRate": "8.73"
+    },
+    {
+      "ratioGroup": "0.4-0.5",
+      "total": 34163,
+      "defaults": 2938,
+      "defaultRate": "8.60"
+    },
+    {
+      "ratioGroup": "0.5-1.0",
+      "total": 56798,
+      "defaults": 4384,
+      "defaultRate": "7.72"
+    },
+    {
+      "ratioGroup": ">1.0",
+      "total": 14238,
+      "defaults": 933,
+      "defaultRate": "6.55"
+    }
+  ],
+  "riskSegments": [
+    {
+      "type": "ageGender",
+      "data": [
+        {
+          "ageGroup": "<25",
+          "gender": "M",
+          "total": 5554,
+          "defaults": 739,
+          "defaultRate": "13.31"
+        },
+        {
+          "ageGroup": "<25",
+          "gender": "F",
+          "total": 6679,
+          "defaults": 765,
+          "defaultRate": "11.45"
+        },
+        {
+          "ageGroup": "25-30",
+          "gender": "M",
+          "total": 13981,
+          "defaults": 1707,
+          "defaultRate": "12.21"
+        },
+        {
+          "ageGroup": "25-30",
+          "gender": "F",
+          "total": 18970,
+          "defaults": 1960,
+          "defaultRate": "10.33"
+        },
+        {
+          "ageGroup": "30-35",
+          "gender": "M",
+          "total": 16085,
+          "defaults": 1849,
+          "defaultRate": "11.50"
+        },
+        {
+          "ageGroup": "30-35",
+          "gender": "F",
+          "total": 23391,
+          "defaults": 2205,
+          "defaultRate": "9.43"
+        },
+        {
+          "ageGroup": "35-40",
+          "gender": "M",
+          "total": 16130,
+          "defaults": 1683,
+          "defaultRate": "10.43"
+        },
+        {
+          "ageGroup": "35-40",
+          "gender": "F",
+          "total": 26742,
+          "defaults": 2160,
+          "defaultRate": "8.08"
+        },
+        {
+          "ageGroup": "40-45",
+          "gender": "M",
+          "total": 15085,
+          "defaults": 1401,
+          "defaultRate": "9.29"
+        },
+        {
+          "ageGroup": "40-45",
+          "gender": "F",
+          "total": 26303,
+          "defaults": 1841,
+          "defaultRate": "7.00"
+        },
+        {
+          "ageGroup": "45-50",
+          "gender": "M",
+          "total": 11874,
+          "defaults": 1139,
+          "defaultRate": "9.59"
+        },
+        {
+          "ageGroup": "45-50",
+          "gender": "F",
+          "total": 23319,
+          "defaults": 1472,
+          "defaultRate": "6.31"
+        },
+        {
+          "ageGroup": "50-55",
+          "gender": "M",
+          "total": 10495,
+          "defaults": 982,
+          "defaultRate": "9.36"
+        },
+        {
+          "ageGroup": "50-55",
+          "gender": "F",
+          "total": 24502,
+          "defaults": 1353,
+          "defaultRate": "5.52"
+        },
+        {
+          "ageGroup": "55-60",
+          "gender": "M",
+          "total": 8252,
+          "defaults": 669,
+          "defaultRate": "8.11"
+        },
+        {
+          "ageGroup": "55-60",
+          "gender": "F",
+          "total": 24859,
+          "defaults": 1164,
+          "defaultRate": "4.68"
+        },
+        {
+          "ageGroup": "60+",
+          "gender": "M",
+          "total": 7603,
+          "defaults": 486,
+          "defaultRate": "6.39"
+        },
+        {
+          "ageGroup": "60+",
+          "gender": "F",
+          "total": 27683,
+          "defaults": 1250,
+          "defaultRate": "4.52"
+        }
+      ]
+    }
+  ],
+  "portfolioRisk": [
+    {
+      "creditGroup": "<200K",
+      "total": 36144,
+      "defaults": 2490,
+      "defaultRate": "6.89",
+      "portfolioShare": "11.75",
+      "riskContribution": "10.03"
+    },
+    {
+      "creditGroup": "200-400K",
+      "total": 81151,
+      "defaults": 6944,
+      "defaultRate": "8.56",
+      "portfolioShare": "26.39",
+      "riskContribution": "27.97"
+    },
+    {
+      "creditGroup": "400-600K",
+      "total": 66270,
+      "defaults": 6694,
+      "defaultRate": "10.10",
+      "portfolioShare": "21.55",
+      "riskContribution": "26.96"
+    },
+    {
+      "creditGroup": "600-800K",
+      "total": 43242,
+      "defaults": 3563,
+      "defaultRate": "8.24",
+      "portfolioShare": "14.06",
+      "riskContribution": "14.35"
+    },
+    {
+      "creditGroup": "800K-1M",
+      "total": 30719,
+      "defaults": 2202,
+      "defaultRate": "7.17",
+      "portfolioShare": "9.99",
+      "riskContribution": "8.87"
+    },
+    {
+      "creditGroup": ">1M",
+      "total": 49985,
+      "defaults": 2932,
+      "defaultRate": "5.87",
+      "portfolioShare": "16.25",
+      "riskContribution": "11.81"
+    }
+  ],
+  "riskScoreDistribution": [
+    {
+      "riskCategory": "Very High Risk (0-0.2)",
+      "total": 10448,
+      "defaults": 2951,
+      "defaultRate": "28.24",
+      "avgScore": "0.134"
+    },
+    {
+      "riskCategory": "High Risk (0.2-0.4)",
+      "total": 58950,
+      "defaults": 9510,
+      "defaultRate": "16.13",
+      "avgScore": "0.323"
+    },
+    {
+      "riskCategory": "Medium Risk (0.4-0.6)",
+      "total": 143723,
+      "defaults": 9601,
+      "defaultRate": "6.68",
+      "avgScore": "0.506"
+    },
+    {
+      "riskCategory": "Low Risk (0.6-0.8)",
+      "total": 93581,
+      "defaults": 2738,
+      "defaultRate": "2.93",
+      "avgScore": "0.671"
+    },
+    {
+      "riskCategory": "Very Low Risk (0.8-1.0)",
+      "total": 637,
+      "defaults": 11,
+      "defaultRate": "1.73",
+      "avgScore": "0.814"
+    }
+  ],
+  "educationHousingRisk": [
+    {
+      "education": "Higher education",
+      "housing": "House / apartment",
+      "total": 66862,
+      "defaults": 3481,
+      "defaultRate": "5.21"
+    },
+    {
+      "education": "Higher education",
+      "housing": "Rented apartment",
+      "total": 1063,
+      "defaults": 68,
+      "defaultRate": "6.40"
+    },
+    {
+      "education": "Higher education",
+      "housing": "With parents",
+      "total": 3960,
+      "defaults": 290,
+      "defaultRate": "7.32"
+    },
+    {
+      "education": "Higher education",
+      "housing": "Municipal apartment",
+      "total": 1688,
+      "defaults": 97,
+      "defaultRate": "5.75"
+    },
+    {
+      "education": "Secondary / secondary special",
+      "housing": "House / apartment",
+      "total": 194306,
+      "defaults": 16773,
+      "defaultRate": "8.63"
+    },
+    {
+      "education": "Secondary / secondary special",
+      "housing": "Rented apartment",
+      "total": 3421,
+      "defaults": 487,
+      "defaultRate": "14.24"
+    },
+    {
+      "education": "Secondary / secondary special",
+      "housing": "With parents",
+      "total": 9518,
+      "defaults": 1288,
+      "defaultRate": "13.53"
+    },
+    {
+      "education": "Secondary / secondary special",
+      "housing": "Municipal apartment",
+      "total": 8910,
+      "defaults": 799,
+      "defaultRate": "8.97"
+    },
+    {
+      "education": "Incomplete higher",
+      "housing": "House / apartment",
+      "total": 8366,
+      "defaults": 680,
+      "defaultRate": "8.13"
+    },
+    {
+      "education": "Incomplete higher",
+      "housing": "Rented apartment",
+      "total": 312,
+      "defaults": 36,
+      "defaultRate": "11.54"
+    },
+    {
+      "education": "Incomplete higher",
+      "housing": "With parents",
+      "total": 1135,
+      "defaults": 125,
+      "defaultRate": "11.01"
+    },
+    {
+      "education": "Incomplete higher",
+      "housing": "Municipal apartment",
+      "total": 307,
+      "defaults": 25,
+      "defaultRate": "8.14"
+    }
+  ],
+  "keyMetrics": {
+    "totalApplications": 307511,
+    "defaultRate": "8.07",
+    "avgIncome": 168797.9192969845,
+    "avgCredit": 599025.9997057016,
+    "avgAge": 43.9068995669901,
+    "totalDefaults": 24825,
+    "totalNonDefaults": 282686
+  },
+  "timestamp": "2025-12-07T18:15:44.762553"
+}

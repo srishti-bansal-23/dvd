@@ -1,0 +1,116 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+import * as am5 from '@amcharts/amcharts5'
+import * as am5xy from '@amcharts/amcharts5/xy'
+
+interface CreditAnalysisChartProps {
+  data: Array<{
+    creditGroup: string
+    total: number
+    defaults: number
+    defaultRate: string
+  }>
+}
+
+export default function CreditAnalysisChart({ data }: CreditAnalysisChartProps) {
+  const chartRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!chartRef.current) return
+
+    const root = am5.Root.new(chartRef.current)
+
+    const chart = root.container.children.push(
+      am5xy.XYChart.new(root, {
+        panX: false,
+        panY: false,
+        wheelX: 'panX',
+        wheelY: 'zoomX'
+      })
+    )
+
+    const xAxis = chart.xAxes.push(
+      am5xy.CategoryAxis.new(root, {
+        categoryField: 'creditGroup',
+        renderer: am5xy.AxisRendererX.new(root, {
+          cellStartLocation: 0.1,
+          cellEndLocation: 0.9
+        })
+      })
+    )
+
+    xAxis.get('renderer').labels.template.setAll({
+      fontSize: 13,
+      fill: am5.color('#1d1d1f'),
+      rotation: -45
+    })
+
+    const yAxis = chart.yAxes.push(
+      am5xy.ValueAxis.new(root, {
+        renderer: am5xy.AxisRendererY.new(root, {})
+      })
+    )
+
+    yAxis.get('renderer').labels.template.setAll({
+      fontSize: 13,
+      fill: am5.color('#86868b')
+    })
+
+    const series = chart.series.push(
+      am5xy.ColumnSeries.new(root, {
+        name: 'Default Rate',
+        xAxis: xAxis,
+        yAxis: yAxis,
+        valueYField: 'value',
+        categoryXField: 'creditGroup',
+        tooltip: am5.Tooltip.new(root, {
+          pointerOrientation: 'horizontal',
+          labelText: '{categoryX}: {valueY}%'
+        })
+      })
+    )
+
+    series.columns.template.setAll({
+      cornerRadiusTL: 8,
+      cornerRadiusTR: 8,
+      strokeOpacity: 0,
+      tooltipText: '{categoryX}: {valueY}%'
+    })
+
+    // Apple Green
+    series.columns.template.adapters.add('fill', (fill, target) => {
+      return am5.color('#34C759')
+    })
+
+    series.columns.template.states.create('hover', {
+      fill: am5.color('#28A745')
+    })
+
+    const chartData = data.map(item => ({
+      creditGroup: item.creditGroup,
+      value: parseFloat(item.defaultRate)
+    }))
+
+    xAxis.data.setAll(chartData)
+    series.data.setAll(chartData)
+
+    series.appear()
+    chart.appear(1000, 100)
+
+    return () => {
+      root.dispose()
+    }
+  }, [data])
+
+  return (
+    <div
+      ref={chartRef}
+      style={{
+        width: '100%',
+        height: '400px'
+      }}
+    />
+  )
+}
+
