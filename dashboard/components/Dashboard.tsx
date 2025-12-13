@@ -171,6 +171,7 @@ export default function Dashboard({ data }: DashboardProps) {
   } = filteredData
 
   const activeFilterCount = Object.values(filters).reduce((sum, arr) => sum + arr.length, 0)
+  const hasActiveFilters = activeFilterCount > 0
 
   return (
     <div style={{
@@ -306,21 +307,41 @@ export default function Dashboard({ data }: DashboardProps) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
               {/* Target Distribution Chart */}
               <div>
-                <h3 style={{
-                  fontSize: '17px',
-                  fontWeight: 600,
-                  letterSpacing: '-0.01em',
-                  color: '#1D1D1F',
-                  marginBottom: '16px',
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
+                <div style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  marginBottom: '16px'
                 }}>
-                  Target Distribution
-                </h3>
+                  <h3 style={{
+                    fontSize: '17px',
+                    fontWeight: 600,
+                    letterSpacing: '-0.01em',
+                    color: '#1D1D1F',
+                    margin: 0,
+                    fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
+                  }}>
+                    Target Distribution
+                  </h3>
+                  {hasActiveFilters && (
+                    <span style={{
+                      fontSize: '12px',
+                      color: '#007AFF',
+                      fontWeight: 500,
+                      padding: '4px 8px',
+                      background: 'rgba(0, 122, 255, 0.1)',
+                      borderRadius: '6px',
+                      fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
+                    }}>
+                      Filtered
+                    </span>
+                  )}
+                </div>
                 <TargetDistributionChart data={targetDistribution} />
               </div>
 
-              {/* Portfolio Risk Analysis */}
-              {portfolioRisk && portfolioRisk.length > 0 && (
+              {/* Portfolio Risk Analysis - Hide when filters are active */}
+              {!hasActiveFilters && portfolioRisk && portfolioRisk.length > 0 && (
                 <div>
                   <h3 style={{
                     fontSize: '17px',
@@ -344,8 +365,8 @@ export default function Dashboard({ data }: DashboardProps) {
                 </div>
               )}
 
-              {/* TreeMap - Portfolio Distribution */}
-              {portfolioRisk && portfolioRisk.length > 0 && (
+              {/* TreeMap - Portfolio Distribution - Hide when filters are active */}
+              {!hasActiveFilters && portfolioRisk && portfolioRisk.length > 0 && (
                 <div>
                   <h3 style={{
                     fontSize: '17px',
@@ -389,16 +410,36 @@ export default function Dashboard({ data }: DashboardProps) {
               {/* Risk Heatmap - Age x Gender */}
               {riskSegments && riskSegments.length > 0 && riskSegments[0]?.data && riskSegments[0].data.length > 0 && (
                 <div>
-                  <h3 style={{
-                    fontSize: '17px',
-                    fontWeight: 600,
-                    letterSpacing: '-0.01em',
-                    color: '#1D1D1F',
-                    marginBottom: '8px',
-                    fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
+                  <div style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    marginBottom: '8px'
                   }}>
-                    Risk Heatmap: Age × Gender
-                  </h3>
+                    <h3 style={{
+                      fontSize: '17px',
+                      fontWeight: 600,
+                      letterSpacing: '-0.01em',
+                      color: '#1D1D1F',
+                      margin: 0,
+                      fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
+                    }}>
+                      Risk Heatmap: Age × Gender
+                    </h3>
+                    {hasActiveFilters && filters.gender.length > 0 && (
+                      <span style={{
+                        fontSize: '12px',
+                        color: '#007AFF',
+                        fontWeight: 500,
+                        padding: '4px 8px',
+                        background: 'rgba(0, 122, 255, 0.1)',
+                        borderRadius: '6px',
+                        fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
+                      }}>
+                        Filtered
+                      </span>
+                    )}
+                  </div>
                   <p style={{
                     fontSize: '13px',
                     color: '#86868B',
@@ -411,23 +452,25 @@ export default function Dashboard({ data }: DashboardProps) {
                 </div>
               )}
 
-              {/* Age Analysis */}
-              <div>
-                <h3 style={{
-                  fontSize: '17px',
-                  fontWeight: 600,
-                  letterSpacing: '-0.01em',
-                  color: '#1D1D1F',
-                  marginBottom: '16px',
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
-                }}>
-                  Default Rate by Age Group
-                </h3>
-                <AgeAnalysisChart data={ageAnalysis} />
-              </div>
+              {/* Age Analysis - Hide when filters are active (cross-dimensional analysis) */}
+              {!hasActiveFilters && (
+                <div>
+                  <h3 style={{
+                    fontSize: '17px',
+                    fontWeight: 600,
+                    letterSpacing: '-0.01em',
+                    color: '#1D1D1F',
+                    marginBottom: '16px',
+                    fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
+                  }}>
+                    Default Rate by Age Group
+                  </h3>
+                  <AgeAnalysisChart data={ageAnalysis} />
+                </div>
+              )}
 
-              {/* Children Analysis */}
-              {childrenAnalysis && childrenAnalysis.length > 0 && (
+              {/* Children Analysis - Hide when filters are active */}
+              {!hasActiveFilters && childrenAnalysis && childrenAnalysis.length > 0 && (
                 <div>
                   <h3 style={{
                     fontSize: '17px',
@@ -445,18 +488,59 @@ export default function Dashboard({ data }: DashboardProps) {
 
               {/* Default Rates by Category */}
               <div>
-                <h3 style={{
-                  fontSize: '17px',
-                  fontWeight: 600,
-                  letterSpacing: '-0.01em',
-                  color: '#1D1D1F',
-                  marginBottom: '16px',
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
+                <div style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  marginBottom: '16px'
                 }}>
-                  Default Rates by Demographic Categories
-                </h3>
+                  <h3 style={{
+                    fontSize: '17px',
+                    fontWeight: 600,
+                    letterSpacing: '-0.01em',
+                    color: '#1D1D1F',
+                    margin: 0,
+                    fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
+                  }}>
+                    Default Rates by Demographic Categories
+                  </h3>
+                  {hasActiveFilters && (
+                    <span style={{
+                      fontSize: '12px',
+                      color: '#007AFF',
+                      fontWeight: 500,
+                      padding: '4px 8px',
+                      background: 'rgba(0, 122, 255, 0.1)',
+                      borderRadius: '6px',
+                      fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
+                    }}>
+                      Filtered
+                    </span>
+                  )}
+                </div>
                 <DefaultRatesChart data={defaultRatesByCategory} />
               </div>
+              
+              {/* Message when filters are active */}
+              {hasActiveFilters && (
+                <div style={{
+                  padding: '16px',
+                  background: '#F5F5F7',
+                  borderRadius: '12px',
+                  border: '1px solid rgba(0, 122, 255, 0.2)',
+                  marginTop: '16px'
+                }}>
+                  <p style={{
+                    fontSize: '13px',
+                    color: '#1D1D1F',
+                    margin: 0,
+                    lineHeight: 1.5,
+                    fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
+                  }}>
+                    <strong>Note:</strong> Some charts are hidden when filters are active because they represent cross-dimensional analyses that cannot be accurately filtered with pre-aggregated data. Clear filters to view all charts.
+                  </p>
+                </div>
+              )}
             </div>
           </CategorySection>
 
@@ -468,23 +552,25 @@ export default function Dashboard({ data }: DashboardProps) {
             icon={DollarSign}
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-              {/* Credit Analysis */}
-              <div>
-                <h3 style={{
-                  fontSize: '17px',
-                  fontWeight: 600,
-                  letterSpacing: '-0.01em',
-                  color: '#1D1D1F',
-                  marginBottom: '16px',
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
-                }}>
-                  Default Rate by Credit Amount
-                </h3>
-                <CreditAnalysisChart data={creditAnalysis} />
-              </div>
+              {/* Credit Analysis - Hide when filters are active */}
+              {!hasActiveFilters && (
+                <div>
+                  <h3 style={{
+                    fontSize: '17px',
+                    fontWeight: 600,
+                    letterSpacing: '-0.01em',
+                    color: '#1D1D1F',
+                    marginBottom: '16px',
+                    fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
+                  }}>
+                    Default Rate by Credit Amount
+                  </h3>
+                  <CreditAnalysisChart data={creditAnalysis} />
+                </div>
+              )}
 
-              {/* Income Analysis */}
-              {incomeAnalysis && incomeAnalysis.length > 0 && (
+              {/* Income Analysis - Hide when filters are active */}
+              {!hasActiveFilters && incomeAnalysis && incomeAnalysis.length > 0 && (
                 <div>
                   <h3 style={{
                     fontSize: '17px',
@@ -500,8 +586,8 @@ export default function Dashboard({ data }: DashboardProps) {
                 </div>
               )}
 
-              {/* Income-Credit Ratio */}
-              {incomeCreditAnalysis && incomeCreditAnalysis.length > 0 && (
+              {/* Income-Credit Ratio - Hide when filters are active */}
+              {!hasActiveFilters && incomeCreditAnalysis && incomeCreditAnalysis.length > 0 && (
                 <div>
                   <h3 style={{
                     fontSize: '17px',
@@ -517,8 +603,8 @@ export default function Dashboard({ data }: DashboardProps) {
                 </div>
               )}
 
-              {/* External Source Scores */}
-              {externalSourceAnalysis && externalSourceAnalysis.length > 0 && (
+              {/* External Source Scores - Hide when filters are active */}
+              {!hasActiveFilters && externalSourceAnalysis && externalSourceAnalysis.length > 0 && (
                 <div>
                   <h3 style={{
                     fontSize: '17px',
@@ -544,8 +630,8 @@ export default function Dashboard({ data }: DashboardProps) {
             icon={Briefcase}
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-              {/* Employment Analysis */}
-              {employmentAnalysis && employmentAnalysis.length > 0 && (
+              {/* Employment Analysis - Hide when filters are active */}
+              {!hasActiveFilters && employmentAnalysis && employmentAnalysis.length > 0 && (
                 <div>
                   <h3 style={{
                     fontSize: '17px',
@@ -575,8 +661,8 @@ export default function Dashboard({ data }: DashboardProps) {
               gridTemplateColumns: 'repeat(auto-fit, minmax(500px, 1fr))',
               gap: '32px'
             }}>
-              {/* Radar Chart - Multi-dimensional Risk */}
-              {ageAnalysis && ageAnalysis.length > 0 && (
+              {/* Radar Chart - Multi-dimensional Risk - Hide when filters are active */}
+              {!hasActiveFilters && ageAnalysis && ageAnalysis.length > 0 && (
                 <div>
                   <h3 style={{
                     fontSize: '17px',
@@ -603,8 +689,8 @@ export default function Dashboard({ data }: DashboardProps) {
                 </div>
               )}
 
-              {/* Area Chart - Trend Visualization */}
-              {creditAnalysis && creditAnalysis.length > 0 && (
+              {/* Area Chart - Trend Visualization - Hide when filters are active */}
+              {!hasActiveFilters && creditAnalysis && creditAnalysis.length > 0 && (
                 <div>
                   <h3 style={{
                     fontSize: '17px',
@@ -631,8 +717,8 @@ export default function Dashboard({ data }: DashboardProps) {
                 </div>
               )}
 
-              {/* Funnel Chart - Risk Segmentation */}
-              {riskScoreDistribution && riskScoreDistribution.length > 0 && (
+              {/* Funnel Chart - Risk Segmentation - Hide when filters are active */}
+              {!hasActiveFilters && riskScoreDistribution && riskScoreDistribution.length > 0 && (
                 <div>
                   <h3 style={{
                     fontSize: '17px',

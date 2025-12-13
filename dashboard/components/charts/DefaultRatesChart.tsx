@@ -144,6 +144,9 @@ export default function DefaultRatesChart({ data }: DefaultRatesChartProps) {
       })
     })
 
+    // Sort by default rate in descending order
+    chartData.sort((a, b) => b.value - a.value)
+
     yAxis.data.setAll(chartData)
     series.data.setAll(chartData)
 
