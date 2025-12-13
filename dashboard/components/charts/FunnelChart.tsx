@@ -46,13 +46,13 @@ export default function FunnelChart({ data }: FunnelChartProps) {
       tooltipText: '{category}: {value} ({valuePercentTotal.formatNumber("#.0")}%)'
     })
 
-    // Apple Blue/Green gradient colors
+    // Chart Color Palette - cycling through palette
     const colors = [
-      { from: '#007AFF', to: '#5AC8FA' }, // Blue gradient
-      { from: '#34C759', to: '#5FD97A' }, // Green gradient
-      { from: '#5AC8FA', to: '#8DD4F5' }, // Teal gradient
-      { from: '#5856D6', to: '#7B7AE0' }, // Indigo gradient
-      { from: '#32D74B', to: '#5FE5A8' }  // Cyan gradient
+      { from: '#5E6AD2', to: '#4C5BC4' }, // Linear Blue
+      { from: '#10B981', to: '#059669' }, // Emerald Green
+      { from: '#F59E0B', to: '#D97706' }, // Amber Orange
+      { from: '#EF4444', to: '#DC2626' }, // Red
+      { from: '#8B5CF6', to: '#7C3AED' }  // Violet
     ]
 
     series.slices.template.adapters.add('fillGradient', (fillGradient, target) => {

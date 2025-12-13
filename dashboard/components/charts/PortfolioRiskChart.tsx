@@ -82,49 +82,9 @@ export default function PortfolioRiskChart({ data }: PortfolioRiskChartProps) {
       tooltipText: '{categoryX}: {valueY}% default rate'
     })
 
-    // Apple Blue/Green gradient
-    defaultRateSeries.columns.template.adapters.add('fillGradient', (fillGradient, target) => {
-      const dataItem = target.dataItem
-      if (dataItem) {
-        const rate = parseFloat(dataItem.get('valueY') as string)
-        if (rate >= 10) {
-          return am5.LinearGradient.new(root, {
-            stops: [
-              { color: am5.color('#5AC8FA') },
-              { color: am5.color('#8DD4F5') }
-            ],
-            rotation: 0
-          })
-        } else if (rate >= 8) {
-          return am5.LinearGradient.new(root, {
-            stops: [
-              { color: am5.color('#007AFF') },
-              { color: am5.color('#5AC8FA') }
-            ],
-            rotation: 0
-          })
-        } else {
-          return am5.LinearGradient.new(root, {
-            stops: [
-              { color: am5.color('#34C759') },
-              { color: am5.color('#5FD97A') }
-            ],
-            rotation: 0
-          })
-        }
-      }
-      return fillGradient
-    })
-
+    // Linear Chart Colors - Blue
     defaultRateSeries.columns.template.adapters.add('fill', (fill, target) => {
-      const dataItem = target.dataItem
-      if (dataItem) {
-        const rate = parseFloat(dataItem.get('valueY') as string)
-        if (rate >= 10) return am5.color('#5AC8FA')
-        if (rate >= 8) return am5.color('#007AFF')
-        return am5.color('#34C759')
-      }
-      return am5.color('#007AFF')
+      return am5.color('#3B82F6')
     })
 
     // Volume series (secondary axis)
@@ -149,20 +109,21 @@ export default function PortfolioRiskChart({ data }: PortfolioRiskChartProps) {
         yAxis: yAxis2,
         valueYField: 'total',
         categoryXField: 'creditGroup',
-        stroke: am5.color('#FF9500'),
-        fill: am5.color('#FF9500')
+        stroke: am5.color('#10B981'), // Green for line series
+        fill: am5.color('#10B981')
       })
     )
 
     volumeSeries.strokes.template.setAll({
-      strokeWidth: 3
+      strokeWidth: 3,
+      strokeOpacity: 0.6
     })
 
     volumeSeries.bullets.push(() => {
       return am5.Bullet.new(root, {
         sprite: am5.Circle.new(root, {
           radius: 4,
-          fill: am5.color('#FF9500')
+          fill: am5.color('#10B981')
         })
       })
     })

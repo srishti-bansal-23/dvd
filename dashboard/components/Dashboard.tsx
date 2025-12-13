@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect } from 'react'
 import MetricCard from './MetricCard'
 import FilterSidebar from './FilterSidebar'
+import Navbar from './Navbar'
 import { FilterState } from './FilterPanel'
 import { BarChart3, Users, DollarSign, Briefcase, Sparkles, ChevronDown, LucideProps } from 'lucide-react'
 import TargetDistributionChart from './charts/TargetDistributionChart'
@@ -181,6 +182,13 @@ export default function Dashboard({ data }: DashboardProps) {
       margin: 0,
       fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
     }}>
+      {/* Navbar */}
+      <Navbar 
+        onFilterToggle={() => setSidebarOpen(!sidebarOpen)}
+        isSidebarOpen={sidebarOpen}
+        activeFilterCount={activeFilterCount}
+      />
+
       {/* Filter Sidebar */}
       <FilterSidebar 
         data={data}
@@ -193,6 +201,7 @@ export default function Dashboard({ data }: DashboardProps) {
       {/* Main Content */}
       <div style={{
         marginLeft: sidebarOpen && !isMobile ? '320px' : '0',
+        marginTop: '64px',
         transition: 'margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
         padding: '32px 24px',
         maxWidth: sidebarOpen && !isMobile ? 'calc(100% - 320px)' : '100%'
@@ -207,48 +216,16 @@ export default function Dashboard({ data }: DashboardProps) {
             paddingBottom: '24px',
             borderBottom: '1px solid rgba(0, 0, 0, 0.06)'
           }}>
-            <div style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'flex-start',
-              marginBottom: '16px'
-            }}>
-              <div>
-                <h1 style={{
-                  fontSize: '40px',
-                  fontWeight: 600,
-                  letterSpacing: '-0.03em',
-                  color: '#1D1D1F',
-                  margin: '0 0 8px 0',
-                  lineHeight: 1.1,
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
-                }}>
-                  Risk Analytics Dashboard
-                </h1>
-                <p style={{
-                  fontSize: '17px',
-                  color: '#86868B',
-                  fontWeight: 400,
-                  margin: 0,
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
-                }}>
-                  Comprehensive loan application risk analysis and portfolio insights
-                </p>
-              </div>
-              {activeFilterCount > 0 && (
-                <div style={{
-                  background: '#007AFF',
-                  color: '#ffffff',
-                  padding: '10px 18px',
-                  borderRadius: '10px',
-                  fontSize: '13px',
-                  fontWeight: 500,
-                  boxShadow: '0 2px 8px rgba(0, 122, 255, 0.25)',
-                  fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
-                }}>
-                  {activeFilterCount} {activeFilterCount === 1 ? 'Filter' : 'Filters'} Active
-                </div>
-              )}
+            <div>
+              <p style={{
+                fontSize: '17px',
+                color: '#86868B',
+                fontWeight: 400,
+                margin: '0 0 16px 0',
+                fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
+              }}>
+                Comprehensive loan application risk analysis and portfolio insights
+              </p>
             </div>
           </div>
 

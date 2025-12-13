@@ -69,19 +69,19 @@ export default function AreaChart({ data }: AreaChartProps) {
 
     series.strokes.template.setAll({
       strokeWidth: 3,
-      stroke: am5.color('#007AFF')
+      stroke: am5.color('#3B82F6')
     })
 
     series.fills.template.setAll({
-      fill: am5.color('#007AFF'),
+      fill: am5.color('#3B82F6'),
       fillOpacity: 0.3
     })
 
-    // Apple Blue gradient fill
+    // Linear Chart Colors - Blue gradient fill
     const gradient = am5.LinearGradient.new(root, {
       stops: [
-        { color: am5.color('#007AFF') },
-        { color: am5.color('#5AC8FA') }
+        { color: am5.color('#3B82F6') },
+        { color: am5.color('#2563EB') }
       ],
       rotation: 90
     })

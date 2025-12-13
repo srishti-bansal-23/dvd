@@ -60,42 +60,16 @@ export default function TargetDistributionChart({ data }: TargetDistributionChar
       scale: 1.05
     })
 
-    // Apple Blue/Green gradients
-    series.slices.template.adapters.add('fillGradient', (fillGradient, target) => {
-      const dataItem = target.dataItem
-      if (dataItem) {
-        const category = dataItem.get('category') as string
-        if (category === 'No Default') {
-          return am5.LinearGradient.new(root, {
-            stops: [
-              { color: am5.color('#34C759') },
-              { color: am5.color('#5FD97A') }
-            ],
-            rotation: 90
-          })
-        } else {
-          return am5.LinearGradient.new(root, {
-            stops: [
-              { color: am5.color('#007AFF') },
-              { color: am5.color('#5AC8FA') }
-            ],
-            rotation: 90
-          })
-        }
-      }
-      return fillGradient
-    })
-
     series.data.setAll([
       {
         category: 'No Default',
         value: data.noDefault.count,
-        fill: am5.color('#34C759') // Apple Green
+        fill: am5.color('#10B981') // Emerald Green
       },
       {
         category: 'Default',
         value: data.default.count,
-        fill: am5.color('#007AFF') // Apple Blue
+        fill: am5.color('#EF4444') // Red
       }
     ])
 

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { FilterState } from './FilterPanel'
-import { Filter, Users, DollarSign, Briefcase, Home, Search, X, ChevronDown } from 'lucide-react'
+import { Filter, Users, DollarSign, Briefcase, Home, X, ChevronDown } from 'lucide-react'
 
 interface FilterSidebarProps {
   data: any
@@ -90,78 +90,27 @@ export default function FilterSidebar({ data, filters, onFiltersChange, isOpen, 
           onClick={onToggle}
           style={{
             position: 'fixed',
-            top: 0,
+            top: '64px',
             left: 0,
             right: 0,
             bottom: 0,
             background: 'rgba(0, 0, 0, 0.4)',
-            zIndex: 999
+            zIndex: 997
           }}
         />
       )}
-
-      {/* Mobile Toggle Button */}
-      <button
-        onClick={onToggle}
-        style={{
-          position: 'fixed',
-          top: '20px',
-          left: isOpen ? (isMobile ? '20px' : '340px') : '20px',
-          zIndex: 1001,
-          background: '#007AFF',
-          color: '#ffffff',
-          border: 'none',
-          borderRadius: '10px',
-          padding: '10px 16px',
-          fontSize: '13px',
-          fontWeight: 500,
-          cursor: 'pointer',
-          boxShadow: '0 2px 8px rgba(0, 122, 255, 0.25)',
-          transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif'
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.background = '#0051D5'
-          e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 122, 255, 0.35)'
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.background = '#007AFF'
-          e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 122, 255, 0.25)'
-        }}
-      >
-        <Search size={16} />
-        <span>{isOpen ? 'Hide Filters' : 'Show Filters'}</span>
-        {activeFilterCount > 0 && !isOpen && (
-          <span style={{
-            background: '#ffffff',
-            color: '#007AFF',
-            borderRadius: '10px',
-            padding: '2px 6px',
-            fontSize: '11px',
-            fontWeight: 600,
-            marginLeft: '4px',
-            minWidth: '18px',
-            textAlign: 'center'
-          }}>
-            {activeFilterCount}
-          </span>
-        )}
-      </button>
 
       {/* Sidebar */}
       <div
         style={{
           position: 'fixed',
           left: isOpen ? '0' : '-320px',
-          top: '0',
+          top: '64px',
           width: isMobile ? '280px' : '320px',
-          height: '100vh',
+          height: 'calc(100vh - 64px)',
           background: '#ffffff',
           boxShadow: '1px 0 20px rgba(0, 0, 0, 0.08)',
-          zIndex: 1000,
+          zIndex: 998,
           transition: 'left 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
           display: 'flex',
           flexDirection: 'column',

@@ -62,11 +62,11 @@ export default function ExternalSourceChart({ data }: ExternalSourceChartProps) 
       fill: am5.color('#8E8E93')
     })
 
-    // Apple Blue/Green/Teal gradient colors
+    // Linear Chart Colors - cycling through palette
     const colorGradients = [
-      { from: '#007AFF', to: '#5AC8FA' }, // Blue gradient
-      { from: '#34C759', to: '#5FD97A' }, // Green gradient
-      { from: '#5AC8FA', to: '#8DD4F5' }  // Teal gradient
+      { from: '#3B82F6', to: '#2563EB' }, // Blue
+      { from: '#10B981', to: '#059669' }, // Green
+      { from: '#F59E0B', to: '#D97706' }  // Amber Orange
     ]
 
     // Collect all unique score ranges for the y-axis (use first source's ranges as they should be similar)

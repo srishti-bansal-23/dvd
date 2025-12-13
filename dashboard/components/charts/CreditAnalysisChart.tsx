@@ -78,13 +78,13 @@ export default function CreditAnalysisChart({ data }: CreditAnalysisChartProps) 
       tooltipText: '{categoryX}: {valueY}%'
     })
 
-    // Apple Green
+    // Linear Chart Colors - Blue
     series.columns.template.adapters.add('fill', (fill, target) => {
-      return am5.color('#34C759')
+      return am5.color('#3B82F6')
     })
 
     series.columns.template.states.create('hover', {
-      fill: am5.color('#28A745')
+      fill: am5.color('#2563EB')
     })
 
     const chartData = data.map(item => ({

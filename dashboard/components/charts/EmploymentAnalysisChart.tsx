@@ -78,58 +78,9 @@ export default function EmploymentAnalysisChart({ data }: EmploymentAnalysisChar
       tooltipText: '{categoryX} years: {valueY}%'
     })
 
-    // Apple Teal/Green gradient
-    series.columns.template.adapters.add('fillGradient', (fillGradient, target) => {
-      const dataItem = target.dataItem
-      if (dataItem) {
-        const rate = parseFloat(dataItem.get('valueY') as string)
-        if (rate >= 11) {
-          return am5.LinearGradient.new(root, {
-            stops: [
-              { color: am5.color('#5AC8FA') },
-              { color: am5.color('#8DD4F5') }
-            ],
-            rotation: 0
-          })
-        } else if (rate >= 9) {
-          return am5.LinearGradient.new(root, {
-            stops: [
-              { color: am5.color('#007AFF') },
-              { color: am5.color('#5AC8FA') }
-            ],
-            rotation: 0
-          })
-        } else if (rate >= 7) {
-          return am5.LinearGradient.new(root, {
-            stops: [
-              { color: am5.color('#34C759') },
-              { color: am5.color('#5FD97A') }
-            ],
-            rotation: 0
-          })
-        } else {
-          return am5.LinearGradient.new(root, {
-            stops: [
-              { color: am5.color('#32D74B') },
-              { color: am5.color('#5FE5A8') }
-            ],
-            rotation: 0
-          })
-        }
-      }
-      return fillGradient
-    })
-
+    // Linear Chart Colors - Blue
     series.columns.template.adapters.add('fill', (fill, target) => {
-      const dataItem = target.dataItem
-      if (dataItem) {
-        const rate = parseFloat(dataItem.get('valueY') as string)
-        if (rate >= 11) return am5.color('#5AC8FA')
-        if (rate >= 9) return am5.color('#007AFF')
-        if (rate >= 7) return am5.color('#34C759')
-        return am5.color('#32D74B')
-      }
-      return am5.color('#5AC8FA')
+      return am5.color('#3B82F6')
     })
 
     series.columns.template.states.create('hover', {

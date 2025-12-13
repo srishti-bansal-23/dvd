@@ -77,13 +77,13 @@ export default function AgeAnalysisChart({ data }: AgeAnalysisChartProps) {
       tooltipText: '{categoryX}: {valueY}%'
     })
 
-    // Apple Indigo
+    // Linear Chart Colors - Blue
     series.columns.template.adapters.add('fill', (fill, target) => {
-      return am5.color('#5856D6')
+      return am5.color('#3B82F6')
     })
 
     series.columns.template.states.create('hover', {
-      fill: am5.color('#3D3BB8')
+      fill: am5.color('#2563EB')
     })
 
     const chartData = data.map(item => ({

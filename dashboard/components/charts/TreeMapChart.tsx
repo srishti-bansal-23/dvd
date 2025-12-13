@@ -47,10 +47,10 @@ export default function TreeMapChart({ data }: TreeMapChartProps) {
       cornerRadiusTR: 4
     })
 
-    // Apple Blue/Green gradient colors
+    // Chart Color Palette - cycling through palette
     const colors = [
-      '#007AFF', '#5AC8FA', '#34C759', '#5FD97A', 
-      '#5856D6', '#7B7AE0', '#32D74B', '#5FE5A8'
+      '#5E6AD2', '#10B981', '#F59E0B', '#EF4444', 
+      '#8B5CF6', '#06B6D4', '#5E6AD2', '#10B981'
     ]
 
     series.rectangleTemplate.adapters.add('fill', (fill, target) => {

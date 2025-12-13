@@ -83,49 +83,9 @@ export default function DefaultRatesChart({ data }: DefaultRatesChartProps) {
       tooltipY: 0
     })
 
-    // Apple Blue/Green gradient
-    series.columns.template.adapters.add('fillGradient', (fillGradient, target) => {
-      const dataItem = target.dataItem
-      if (dataItem) {
-        const rate = parseFloat(dataItem.get('valueX') as string)
-        if (rate >= 10) {
-          return am5.LinearGradient.new(root, {
-            stops: [
-              { color: am5.color('#5AC8FA') },
-              { color: am5.color('#8DD4F5') }
-            ],
-            rotation: 90
-          })
-        } else if (rate >= 8) {
-          return am5.LinearGradient.new(root, {
-            stops: [
-              { color: am5.color('#007AFF') },
-              { color: am5.color('#5AC8FA') }
-            ],
-            rotation: 90
-          })
-        } else {
-          return am5.LinearGradient.new(root, {
-            stops: [
-              { color: am5.color('#34C759') },
-              { color: am5.color('#5FD97A') }
-            ],
-            rotation: 90
-          })
-        }
-      }
-      return fillGradient
-    })
-
+    // Linear Chart Colors - Blue
     series.columns.template.adapters.add('fill', (fill, target) => {
-      const dataItem = target.dataItem
-      if (dataItem) {
-        const rate = parseFloat(dataItem.get('valueX') as string)
-        if (rate >= 10) return am5.color('#5AC8FA')
-        if (rate >= 8) return am5.color('#007AFF')
-        return am5.color('#34C759')
-      }
-      return am5.color('#007AFF')
+      return am5.color('#3B82F6')
     })
 
     series.columns.template.states.create('hover', {

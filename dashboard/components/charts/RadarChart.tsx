@@ -72,19 +72,19 @@ export default function RadarChart({ data }: RadarChartProps) {
 
     series.strokes.template.setAll({
       strokeWidth: 3,
-      stroke: am5.color('#007AFF')
+      stroke: am5.color('#5E6AD2') // Linear Blue
     })
 
     series.fills.template.setAll({
-      fill: am5.color('#007AFF'),
+      fill: am5.color('#5E6AD2'),
       fillOpacity: 0.3
     })
 
-    // Apple Blue gradient fill
+    // Chart Color Palette - Linear Blue gradient fill
     const gradient = am5.LinearGradient.new(root, {
       stops: [
-        { color: am5.color('#007AFF') },
-        { color: am5.color('#5AC8FA') }
+        { color: am5.color('#5E6AD2') },
+        { color: am5.color('#4C5BC4') }
       ],
       rotation: 90
     })

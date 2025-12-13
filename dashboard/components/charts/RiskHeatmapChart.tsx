@@ -64,13 +64,14 @@ export default function RiskHeatmapChart({ data }: RiskHeatmapChartProps) {
       fill: am5.color('#1D1D1F')
     })
 
-    // Apple Blue/Green color scheme
+    // Chart Color Palette - using Linear Blue with variations for heatmap
     const getRiskColor = (rate: number) => {
-      if (rate >= 12) return '#5AC8FA' // High risk - Teal
-      if (rate >= 9) return '#007AFF'  // Medium-high - Blue
-      if (rate >= 7) return '#34C759'  // Medium - Green
-      if (rate >= 5) return '#5FD97A'  // Low-medium - Light Green
-      return '#32D74B' // Low risk - Cyan Green
+      // Use Linear Blue with varying intensity for heatmap effect
+      if (rate >= 12) return '#5E6AD2' // High risk - Full Linear Blue
+      if (rate >= 9) return '#4C5BC4'  // Medium-high - Darker Linear Blue
+      if (rate >= 7) return '#7B85E0'  // Medium - Lighter Linear Blue
+      if (rate >= 5) return '#9CA4ED'  // Low-medium - Even lighter Linear Blue
+      return '#BDC3F5' // Low risk - Lightest Linear Blue
     }
 
     const series = chart.series.push(
@@ -176,7 +177,7 @@ export default function RiskHeatmapChart({ data }: RiskHeatmapChartProps) {
           <div style={{
             width: '20px',
             height: '20px',
-            backgroundColor: '#5AC8FA',
+            backgroundColor: '#5E6AD2',
             borderRadius: '4px',
             border: '1px solid #E5E5E7'
           }} />
@@ -190,7 +191,7 @@ export default function RiskHeatmapChart({ data }: RiskHeatmapChartProps) {
           <div style={{
             width: '20px',
             height: '20px',
-            backgroundColor: '#007AFF',
+            backgroundColor: '#4C5BC4',
             borderRadius: '4px',
             border: '1px solid #E5E5E7'
           }} />
@@ -204,7 +205,7 @@ export default function RiskHeatmapChart({ data }: RiskHeatmapChartProps) {
           <div style={{
             width: '20px',
             height: '20px',
-            backgroundColor: '#34C759',
+            backgroundColor: '#7B85E0',
             borderRadius: '4px',
             border: '1px solid #E5E5E7'
           }} />
@@ -218,7 +219,7 @@ export default function RiskHeatmapChart({ data }: RiskHeatmapChartProps) {
           <div style={{
             width: '20px',
             height: '20px',
-            backgroundColor: '#5FD97A',
+            backgroundColor: '#9CA4ED',
             borderRadius: '4px',
             border: '1px solid #E5E5E7'
           }} />
@@ -232,7 +233,7 @@ export default function RiskHeatmapChart({ data }: RiskHeatmapChartProps) {
           <div style={{
             width: '20px',
             height: '20px',
-            backgroundColor: '#32D74B',
+            backgroundColor: '#BDC3F5',
             borderRadius: '4px',
             border: '1px solid #E5E5E7'
           }} />
